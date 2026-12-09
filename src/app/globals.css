@@ -1,26 +1,138 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-ivory: #FFF5DF;
+  --bg-cream: #F3E6CD;
+  --accent-kumkum: #AD4548;
+  --sandalwood: #D8B98C;
+  --antique-gold: #C4A263;
+  --botanical-green: #72845B;
+  --lotus-pink: #D99A9D;
+  --text-brown: #59483C;
+
+  --background: var(--bg-ivory);
+  --foreground: var(--text-brown);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--bg-ivory);
+  --color-cream: var(--bg-cream);
+  --color-kumkum: var(--accent-kumkum);
+  --color-sandalwood: var(--sandalwood);
+  --color-gold: var(--antique-gold);
+  --color-botanical: var(--botanical-green);
+  --color-lotus: var(--lotus-pink);
+  --color-brown: var(--text-brown);
+
+  --font-body: var(--font-lora), Georgia, serif;
+  --font-telugu: var(--font-noto-serif-telugu), serif;
+  --font-couple: "Times New Roman", Times, Georgia, serif;
+  --font-ceremonial: "Zapfino Extra LT Pro", "Zapfino", "Snell Roundhand", "Apple Chancery", cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-ivory);
+  color: var(--text-brown);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-ivory);
+  color: var(--text-brown);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-calligraphy {
+  font-family: var(--font-calligraphy), "Zapfino Extra LT Pro", "Snell Roundhand", cursive;
+  font-weight: 400;
+}
+
+.font-ceremonial,
+.font-heading,
+.font-couple {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+.temple-lattice-bg {
+  background-image: radial-gradient(rgba(196, 162, 99, 0.16) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.font-telugu {
+  font-family: var(--font-telugu);
+  line-height: 1.7;
+}
+
+/* Subtle antique gold shimmer for ornamental rules & badges */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.gold-shimmer-line {
+  background: linear-gradient(
+    90deg,
+    rgba(196, 162, 99, 0.15) 0%,
+    rgba(196, 162, 99, 0.85) 50%,
+    rgba(196, 162, 99, 0.15) 100%
+  );
+  background-size: 200% 100%;
+  animation: goldShimmer 6s ease-in-out infinite;
+}
+
+/* Independent subtle flame flicker */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.92;
+  }
+  25% {
+    transform: scale(1.06, 0.96) rotate(1.5deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.95, 1.05) rotate(-0.8deg);
+    opacity: 0.86;
+  }
+  75% {
+    transform: scale(1.04, 0.98) rotate(1deg);
+    opacity: 0.97;
+  }
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flameFlicker 2.4s ease-in-out infinite;
+}
+
+/* Gentle jasmine garland sway */
+@keyframes toranSway {
+  0%, 100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+
+.animate-toran-sway {
+  transform-origin: top center;
+  animation: toranSway 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-shimmer-line,
+  .animate-flame,
+  .animate-toran-sway {
+    animation: none !important;
+  }
 }
