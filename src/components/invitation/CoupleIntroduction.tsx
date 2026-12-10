@@ -322,7 +322,7 @@ export function CoupleIntroduction({ lang }: CoupleIntroductionProps) {
                 {c.brideHonorific}
               </span>
               <span className="font-couple text-4xl tracking-wide text-[#AD4548] sm:text-5xl md:text-6xl">
-                {c.brideName}
+                {c.brideScrollName}
               </span>
             </div>
           </div>
@@ -358,7 +358,7 @@ export function CoupleIntroduction({ lang }: CoupleIntroductionProps) {
 
             <div className="text-right text-xs text-[#59483C]/80 sm:text-sm">
               <p className="font-heading font-semibold italic text-[#AD4548]">
-                {WEDDING_DATA.ceremony.muhurtham.date[lang]}
+                {WEDDING_DATA.temple.sanctuaryDate[lang]}
               </p>
               <p>{WEDDING_DATA.ceremony.venue.name}</p>
             </div>

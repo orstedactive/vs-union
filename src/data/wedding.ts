@@ -16,7 +16,7 @@ export interface BilingualText {
  */
 export const WEDDING_EVENT_CONFIG = {
   /** ISO 8601 timestamp in IST (+05:30) used by the live countdown timer */
-  muhurthamIso: "2026-12-18T03:44:00+05:30",
+  muhurthamIso: "2026-12-19T03:44:00+05:30",
   dateValidationPendingConfirmation: true,
   /** Optional local audio track path (set to null if no local file is provided) */
   audioSrc: null as string | null,
@@ -33,12 +33,12 @@ export const WEDDING_DATA = {
       te: "శ్రీ గణేశాయ నమః",
     },
     auspiciousRow: {
-      en: ["Srirasthu", "Subhamasthu", "Avighnamasthu"] as const,
-      te: ["శ్రీరస్తు", "శుభమస్తు", "అవిఘ్నమస్తు"] as const,
+      en: ["Srirasthu", "Sumuhurtham", "Avighnamasthu"] as const,
+      te: ["శ్రీరస్తు", "సుముహూర్తం", "అవిఘ్నమస్తు"] as const,
     },
     closingBlessing: {
-      en: "Subhamasthu",
-      te: "శుభమస్తు",
+      en: "Sumuhurtham",
+      te: "సుముహూర్తం",
     },
   },
   controls: {
@@ -66,8 +66,8 @@ export const WEDDING_DATA = {
   },
   temple: {
     sanctuaryEyebrow: {
-      en: "Srirasthu  •  Subhamasthu  •  Avighnamasthu",
-      te: "శ్రీరస్తు  •  శుభమస్తు  •  అవిఘ్నమస్తు",
+      en: "Srirasthu  •  Sumuhurtham  •  Avighnamasthu",
+      te: "శ్రీరస్తు  •  సుముహూర్తం  •  అవిఘ్నమస్తు",
     },
     sanctuaryTitle: {
       en: "Kotyada's Wedding Invitation",
@@ -92,8 +92,8 @@ export const WEDDING_DATA = {
       te: "శుభ ముహూర్తాన్ని తెలుసుకోవడానికి క్రింది బంగారు కార్డుపై సున్నితంగా గీకండి.",
     },
     auspiciousPhrase: {
-      en: "Subhamasthu",
-      te: "శుభమస్తు",
+      en: "Sumuhurtham",
+      te: "సుముహూర్తం",
     },
     revealedBadge: {
       en: "Sumuhurtham Revealed",
@@ -133,7 +133,8 @@ export const WEDDING_DATA = {
     withWord: { en: "with", te: "మరియు" },
     brideLabel: { en: "Bride", te: "వధువు" },
     brideHonorific: "Chi.La.Sow",
-    brideName: "Pavitra (Sherly)",
+    brideName: "Pavitra",
+    brideScrollName: "Pavitra (Sherly)",
     brideParentsLead: { en: "Daughter of", te: "కుమార్తె" },
     brideParentsNames: "Sri Denzil Lazaro & Smt. Jaya Lazaro",
     brideHometown: "of Kotanarava, Visakhapatnam.",
@@ -145,7 +146,7 @@ export const WEDDING_DATA = {
     },
     muhurtham: {
       label: { en: "Sumuhurtham", te: "సుముహూర్తం" },
-      date: { en: "Friday, 18th December 2026", te: "శుక్రవారం, 18 డిసెంబర్ 2026" },
+      date: { en: "Saturday, 19th December 2026", te: "శనివారం, 19 డిసెంబర్ 2026" },
       time: { en: "At 3:44 AM", te: "తెల్లవారుజామున 3:44 గంటలకు" },
       nakshatram: { en: "Revathi Nakshatram", te: "రేవతి నక్షత్రం" },
       lagnam: { en: "Tula Lagnam", te: "తుల లగ్నం" },

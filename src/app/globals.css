@@ -126,13 +126,44 @@ body {
   animation: toranSway 5.5s ease-in-out infinite;
 }
 
+/* GPU-composited falling petals (zero main-thread JS overhead on mobile) */
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -40px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  25% {
+    transform: translate3d(var(--petal-drift, 28px), 26vh, 0) rotate(80deg);
+  }
+  50% {
+    transform: translate3d(calc(var(--petal-drift, 28px) * -0.6), 54vh, 0) rotate(170deg);
+  }
+  75% {
+    transform: translate3d(var(--petal-drift, 28px), 82vh, 0) rotate(255deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0) rotate(340deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal-fall {
+  will-change: transform, opacity;
+  animation: petalFall var(--petal-duration, 10s) linear var(--petal-delay, 0s) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .gold-shimmer-line,
   .animate-flame,
-  .animate-toran-sway {
+  .animate-toran-sway,
+  .animate-petal-fall {
     animation: none !important;
   }
 }

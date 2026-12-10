@@ -26,7 +26,7 @@ const notoSerifTelugu = Noto_Serif_Telugu({
 export const metadata: Metadata = {
   title: "Sacred Union — Sai Vikash & Pavitra | Kotyada's Wedding Invitation",
   description:
-    "With the blessings of Sri Kotyada Venkata Surya Satyanarayana & Smt. Padma, join us for the wedding of Sai Vikash & Pavitra (Sherly) on 18 December 2026 at Akshaya Convention, Visakhapatnam.",
+    "With the blessings of Sri Kotyada Venkata Surya Satyanarayana & Smt. Padma, join us for the wedding of Sai Vikash & Pavitra on 18 December 2026 at Akshaya Convention, Visakhapatnam.",
   openGraph: {
     title: "Sacred Union — Sai Vikash & Pavitra",
     description:

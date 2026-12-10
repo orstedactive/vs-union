@@ -35,14 +35,12 @@ export function GaneshReveal({ lang, onEnter }: GaneshRevealProps) {
         ))}
       </div>
 
-      {/* Lord Ganesha Illustration inside Rotating Gold Mandala Halo */}
-      <div
-        data-ganesh-art
-        className="relative mx-auto my-2 flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80"
-      >
+      {/* Lord Ganesha Illustration inside Gold Mandala Halo */}
+      <div className="relative mx-auto my-2 flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80">
         <HeroMandalaHalo className="pointer-events-none absolute inset-0 h-full w-full opacity-45" />
         <div
-          className="relative h-52 w-52 overflow-hidden rounded-full sm:h-64 sm:w-64"
+          data-ganesh-art
+          className="will-change-transform relative h-52 w-52 overflow-hidden rounded-full sm:h-64 sm:w-64"
           style={{
             maskImage:
               "radial-gradient(circle, rgba(0,0,0,1) 52%, rgba(0,0,0,0) 92%)",
@@ -55,6 +53,7 @@ export function GaneshReveal({ lang, onEnter }: GaneshRevealProps) {
             alt="Traditional South Indian ceremonial illustration of Lord Ganesha"
             fill
             priority
+            loading="eager"
             sizes="(max-width: 640px) 208px, 256px"
             className="object-contain mix-blend-multiply"
           />

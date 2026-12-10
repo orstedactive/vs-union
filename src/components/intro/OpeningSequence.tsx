@@ -63,74 +63,75 @@ export function OpeningSequence({
         return;
       }
 
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      const tl = gsap.timeline({ defaults: { ease: "power3.out", force3D: true } });
 
       // 1-4: Staggered hanging lamp descent with subtle rotation
       lamps.forEach((lamp, idx) => {
-        const delay = Number(lamp.dataset.lampDelay ?? idx * 0.15);
-        gsap.set(lamp, { y: -150, rotation: idx % 2 === 0 ? -3.5 : 3.5, opacity: 0 });
+        const delay = idx * 0.09;
+        gsap.set(lamp, { y: -110, rotation: idx % 2 === 0 ? -2.5 : 2.5, opacity: 0 });
         tl.to(
           lamp,
           {
             y: 0,
             rotation: 0,
             opacity: 1,
-            duration: 1.15,
-            ease: "back.out(1.2)",
+            duration: 0.78,
+            ease: "back.out(1.1)",
           },
           delay
         );
       });
 
       // 5-6: Illuminate flames & golden glow after lamps settle
-      tl.call(() => setLampsLit(true), [], 0.95);
+      tl.call(() => setLampsLit(true), [], 0.55);
 
       if (ganeshGlow) {
         tl.fromTo(
           ganeshGlow,
-          { opacity: 0, scale: 0.75 },
-          { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" },
-          1.0
+          { opacity: 0 },
+          { opacity: 1, duration: 0.75, ease: "power2.out" },
+          0.55
         );
       }
 
-      // 7-8: Reveal Lord Ganesha & Sri Ganeshaya Namaha
+      // 7-8: Reveal Lord Ganesha & Sri Ganeshaya Namaha (GPU transform + opacity only)
       if (ganeshArt) {
         tl.fromTo(
           ganeshArt,
-          { opacity: 0, y: 18, scale: 0.94 },
-          { opacity: 1, y: 0, scale: 1, duration: 1.0 },
-          1.1
+          { opacity: 0, y: 12, scale: 0.97 },
+          { opacity: 1, y: 0, scale: 1, duration: 0.7 },
+          0.58
         );
       }
 
       if (ganeshTexts.length > 0) {
         tl.fromTo(
           ganeshTexts,
-          { opacity: 0, y: 14 },
-          { opacity: 1, y: 0, duration: 0.75, stagger: 0.14 },
-          1.45
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.55, stagger: 0.08 },
+          0.8
         );
       }
 
       if (ganeshCta) {
         tl.fromTo(
           ganeshCta,
-          { opacity: 0, y: 12 },
-          { opacity: 1, y: 0, duration: 0.7 },
-          1.85
+          { opacity: 0, y: 8 },
+          { opacity: 1, y: 0, duration: 0.5 },
+          1.02
         );
       }
 
       // Subtle continuous gentle lamp pendulum sway (lightweight transform only)
       lamps.forEach((lamp, idx) => {
         gsap.to(lamp, {
-          rotation: idx % 2 === 0 ? 1.4 : -1.4,
-          duration: 3.4 + idx * 0.4,
+          rotation: idx % 2 === 0 ? 1.2 : -1.2,
+          duration: 3.6 + idx * 0.4,
           repeat: -1,
           yoyo: true,
           ease: "sine.inOut",
-          delay: 1.6 + idx * 0.2,
+          delay: 1.0 + idx * 0.15,
+          force3D: true,
         });
       });
     },

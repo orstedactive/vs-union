@@ -15,7 +15,6 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
   const flapRef = useRef<HTMLDivElement | null>(null);
   const sealRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const envelopeRef = useRef<HTMLDivElement | null>(null);
   const [isOpening, setIsOpening] = useState(false);
 
   const handleOpen = () => {
@@ -33,10 +32,11 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
 
     if (sealRef.current) {
       tl.to(sealRef.current, {
-        scale: 1.15,
+        scale: 1.12,
         opacity: 0,
-        duration: 0.35,
+        duration: 0.28,
         ease: "power2.out",
+        force3D: true,
       });
     }
 
@@ -44,16 +44,13 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
       tl.to(
         flapRef.current,
         {
-          rotateX: 180,
-          duration: 0.7,
+          rotateX: 175,
+          opacity: 0.25,
+          duration: 0.6,
           ease: "power2.inOut",
-          onComplete: () => {
-            if (flapRef.current) {
-              flapRef.current.style.zIndex = "5";
-            }
-          },
+          force3D: true,
         },
-        0.15
+        0.12
       );
     }
 
@@ -61,11 +58,13 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
       tl.to(
         cardRef.current,
         {
-          y: -105,
-          duration: 0.75,
+          y: -84,
+          scale: 1.02,
+          duration: 0.65,
           ease: "power3.out",
+          force3D: true,
         },
-        0.5
+        0.42
       );
     }
 
@@ -74,10 +73,10 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
         overlayRef.current,
         {
           opacity: 0,
-          duration: 0.55,
+          duration: 0.48,
           ease: "power2.inOut",
         },
-        1.15
+        0.95
       );
     }
   };
@@ -98,7 +97,7 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
     >
       {/* Top Auspicious Header */}
       <p
-        className={`mb-6 text-center text-xs tracking-[0.22em] text-[#AD4548] uppercase sm:text-sm ${
+        className={`mb-8 text-center text-xs tracking-[0.2em] text-[#AD4548] uppercase sm:text-sm ${
           lang === "te" ? "font-telugu tracking-normal normal-case" : "font-heading italic"
         }`}
       >
@@ -107,7 +106,6 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
 
       {/* Interactive 3D Envelope */}
       <div
-        ref={envelopeRef}
         onClick={handleOpen}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -118,19 +116,19 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
         role="button"
         tabIndex={0}
         aria-label={WEDDING_DATA.controls.openEnvelope[lang]}
-        className="group relative w-full max-w-[340px] cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#AD4548] sm:max-w-[420px]"
-        style={{ perspective: "1200px" }}
+        className="group relative w-full max-w-[330px] cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#AD4548] sm:max-w-[420px]"
+        style={{ perspective: "1100px" }}
       >
-        <div className="relative h-[230px] w-full rounded-xl shadow-[0_24px_60px_rgba(89,72,60,0.22)] sm:h-[275px]">
+        <div className="relative h-[220px] w-full rounded-xl shadow-[0_22px_55px_rgba(89,72,60,0.2)] sm:h-[270px]">
           {/* Envelope Back Interior */}
-          <div className="absolute inset-0 rounded-xl border border-[#C4A263] bg-[#EBD9B7]" />
+          <div className="absolute inset-0 rounded-xl border border-[#C4A263] bg-[#E8D4AE]" />
 
           {/* Inner Invitation Card Sliding Out */}
           <div
             ref={cardRef}
-            className="absolute inset-x-4 top-4 bottom-4 z-10 flex flex-col items-center justify-center rounded-lg border-2 border-[#AD4548]/75 bg-[#FFFDF8] px-4 text-center shadow-md"
+            className="will-change-transform absolute inset-x-4 top-3 bottom-3 z-10 flex flex-col items-center justify-center rounded-lg border-2 border-[#AD4548]/80 bg-[#FFFDF8] px-4 text-center shadow-md"
           >
-            <div className="w-full rounded border border-[#C4A263]/60 px-3 py-4">
+            <div className="w-full rounded border border-[#C4A263]/65 px-3 py-4">
               <p
                 className={`text-2xl text-[#AD4548] sm:text-3xl ${
                   lang === "te" ? "font-telugu font-semibold" : "font-calligraphy"
@@ -149,39 +147,36 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
 
           {/* Envelope Front Pocket (Left, Right, Bottom Flaps) */}
           <svg
-            viewBox="0 0 420 275"
+            viewBox="0 0 420 270"
             preserveAspectRatio="none"
             className="pointer-events-none absolute inset-0 z-20 h-full w-full rounded-xl"
             aria-hidden="true"
           >
-            {/* Left Fold */}
-            <polygon points="0,0 210,148 0,275" fill="#F3E6CD" stroke="#C4A263" strokeWidth="1" />
-            {/* Right Fold */}
-            <polygon points="420,0 210,148 420,275" fill="#F0DFBF" stroke="#C4A263" strokeWidth="1" />
-            {/* Bottom Fold */}
-            <polygon points="0,275 210,132 420,275" fill="#F8EED8" stroke="#C4A263" strokeWidth="1.2" />
+            <polygon points="0,0 210,145 0,270" fill="#F3E6CD" stroke="#C4A263" strokeWidth="1" />
+            <polygon points="420,0 210,145 420,270" fill="#EEDDC0" stroke="#C4A263" strokeWidth="1" />
+            <polygon points="0,270 210,130 420,270" fill="#F8EED8" stroke="#C4A263" strokeWidth="1.2" />
           </svg>
 
-          {/* Top Triangular Flap (rotates open on click) */}
+          {/* Top Triangular Flap */}
           <div
             ref={flapRef}
-            className="pointer-events-none absolute inset-x-0 top-0 z-30 h-[56%] origin-top"
-            style={{ transformStyle: "preserve-3d" }}
+            className="pointer-events-none will-change-transform absolute inset-x-0 top-0 z-30 h-[56%] origin-top"
+            style={{ transformStyle: "preserve-3d", backfaceVisibility: "hidden" }}
           >
             <svg
-              viewBox="0 0 420 155"
+              viewBox="0 0 420 152"
               preserveAspectRatio="none"
               className="h-full w-full drop-shadow-[0_6px_10px_rgba(89,72,60,0.12)]"
               aria-hidden="true"
             >
               <polygon
-                points="0,0 420,0 210,152"
+                points="0,0 420,0 210,150"
                 fill="#FAF0DA"
                 stroke="#C4A263"
                 strokeWidth="1.5"
               />
               <polygon
-                points="14,6 406,6 210,142"
+                points="14,6 406,6 210,140"
                 fill="none"
                 stroke="#C4A263"
                 strokeOpacity="0.45"
@@ -193,7 +188,7 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
           {/* Kumkum-Red Wax Seal */}
           <div
             ref={sealRef}
-            className="pointer-events-none absolute top-[52%] left-1/2 z-40 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#E4C788] bg-[#AD4548] shadow-[0_6px_18px_rgba(173,69,72,0.45)] transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20"
+            className="pointer-events-none will-change-transform absolute top-[52%] left-1/2 z-40 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#E4C788] bg-[#AD4548] shadow-[0_6px_18px_rgba(173,69,72,0.45)] transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20"
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E4C788]/70 sm:h-14 sm:w-14">
               <span className="font-couple text-sm font-semibold tracking-wider text-[#FFF5DF] sm:text-base">
