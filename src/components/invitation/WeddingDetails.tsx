@@ -119,6 +119,13 @@ export function WeddingDetails({ lang }: WeddingDetailsProps) {
                 {d.muhurtham.time[lang]}
               </span>
             </p>
+            <p
+              className={`mt-1 text-xs text-[#59483C]/85 ${
+                lang === "te" ? "font-telugu" : "italic"
+              }`}
+            >
+              {d.muhurtham.earlyHoursNote[lang]}
+            </p>
             <div className="gold-shimmer-line my-3.5 h-px w-16" />
             <p className={`text-sm text-[#59483C]/90 ${lang === "te" ? "font-telugu" : ""}`}>
               {d.muhurtham.nakshatram[lang]}

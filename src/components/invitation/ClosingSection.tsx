@@ -195,7 +195,7 @@ export function ClosingSection({ lang }: ClosingSectionProps) {
           data-closing-reveal
           className="font-couple mt-5 text-sm tracking-widest text-[#AD4548] uppercase"
         >
-          {WEDDING_DATA.couple.groomName} &amp; Pavitra • 18.12.2026
+          {WEDDING_DATA.couple.groomName} &amp; {WEDDING_DATA.couple.brideName} • 18.12.2026
         </p>
       </div>
 

@@ -305,14 +305,6 @@ export function ScratchCard({ lang }: ScratchCardProps) {
                   {WEDDING_DATA.scratchCard.eyebrow[lang]}
                 </p>
 
-                <p
-                  className={`mt-2 text-2xl text-[#AD4548] ${
-                    lang === "te" ? "font-telugu font-semibold" : "font-heading"
-                  }`}
-                >
-                  {WEDDING_DATA.scratchCard.auspiciousPhrase[lang]}
-                </p>
-
                 <div className="gold-shimmer-line my-3 h-px w-24" />
 
                 <p className="font-couple text-xl text-[#59483C] sm:text-2xl">
@@ -334,7 +326,7 @@ export function ScratchCard({ lang }: ScratchCardProps) {
                 <div className="gold-shimmer-line my-4 h-px w-28" />
 
                 <p className="font-couple text-xl tracking-wide text-[#AD4548] sm:text-2xl">
-                  {WEDDING_DATA.couple.groomName} &amp; Pavitra
+                  {WEDDING_DATA.couple.groomName} &amp; {WEDDING_DATA.couple.brideName}
                 </p>
               </div>
 

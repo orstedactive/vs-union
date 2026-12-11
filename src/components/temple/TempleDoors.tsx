@@ -38,7 +38,7 @@ export function TempleDoors({ lang }: TempleDoorsProps) {
         </p>
 
         <p className="font-couple mt-4 text-2xl tracking-wide text-[#59483C] sm:text-3xl">
-          {WEDDING_DATA.couple.groomName} &amp; Pavitra
+          {WEDDING_DATA.couple.groomName} &amp; {WEDDING_DATA.couple.brideName}
         </p>
 
         <p

@@ -137,7 +137,7 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
                 {WEDDING_DATA.opening.subtitle[lang]}
               </p>
               <p className="font-couple mt-1.5 text-base tracking-wide text-[#59483C] sm:text-lg">
-                {WEDDING_DATA.couple.groomName} &amp; Pavitra
+                {WEDDING_DATA.couple.groomName} &amp; {WEDDING_DATA.couple.brideName}
               </p>
               <p className="mt-1 text-[11px] tracking-[0.18em] text-[#59483C]/75 uppercase">
                 18 December 2026

@@ -17,7 +17,7 @@ function ScrollRoller({ position }: { position: "top" | "bottom" }) {
   return (
     <div
       aria-hidden="true"
-      className={`relative z-20 -mx-3 flex items-center justify-center sm:-mx-7 ${
+      className={`relative z-20 -mx-6 flex items-center justify-center sm:-mx-14 ${
         position === "top" ? "-mb-2" : "-mt-2"
       }`}
     >
@@ -31,7 +31,7 @@ function ScrollRoller({ position }: { position: "top" | "bottom" }) {
       />
       {/* Left Gold Collar */}
       <div
-        className="h-10 w-4 shrink-0 rounded-sm border border-[#8E6B3E] shadow-md sm:h-12 sm:w-5"
+        className="h-10 w-4 shrink-0 rounded-sm border border-[#8E6B3E] shadow-sm sm:h-12 sm:w-5"
         style={{
           background:
             "linear-gradient(180deg, #F7E7B4 0%, #C4A263 50%, #7F5E32 100%)",
@@ -39,7 +39,7 @@ function ScrollRoller({ position }: { position: "top" | "bottom" }) {
       />
       {/* Ivory Parchment Cylinder */}
       <div
-        className="h-8 flex-1 border-y border-[#B89352]/70 shadow-[0_6px_16px_rgba(89,72,60,0.22)] sm:h-10"
+        className="h-8 flex-1 border-y border-[#B89352]/70 shadow-[0_4px_12px_rgba(89,72,60,0.18)] sm:h-10"
         style={{
           background:
             "linear-gradient(180deg, #DFC79C 0%, #FFFDF8 36%, #F3E4C6 72%, #C9A96E 100%)",
@@ -47,7 +47,7 @@ function ScrollRoller({ position }: { position: "top" | "bottom" }) {
       />
       {/* Right Gold Collar */}
       <div
-        className="h-10 w-4 shrink-0 rounded-sm border border-[#8E6B3E] shadow-md sm:h-12 sm:w-5"
+        className="h-10 w-4 shrink-0 rounded-sm border border-[#8E6B3E] shadow-sm sm:h-12 sm:w-5"
         style={{
           background:
             "linear-gradient(180deg, #F7E7B4 0%, #C4A263 50%, #7F5E32 100%)",
@@ -106,39 +106,22 @@ export function CoupleIntroduction({ lang }: CoupleIntroductionProps) {
       const root = sectionRef.current;
       if (!root || prefersReducedMotion()) return;
 
-      const bg = root.querySelector("[data-landscape-bg]");
       const scrollBody = root.querySelector("[data-scroll-body]");
       const items = gsap.utils.toArray<HTMLElement>("[data-intro-reveal]", root);
-
-      if (bg) {
-        gsap.fromTo(
-          bg,
-          { yPercent: -6 },
-          {
-            yPercent: 6,
-            ease: "none",
-            scrollTrigger: {
-              trigger: root,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          }
-        );
-      }
 
       if (scrollBody) {
         gsap.fromTo(
           scrollBody,
-          { opacity: 0, y: 28 },
+          { opacity: 0, y: 20 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.9,
+            duration: 0.75,
             ease: "power2.out",
+            force3D: true,
             scrollTrigger: {
               trigger: root,
-              start: "top 75%",
+              start: "top 78%",
               once: true,
             },
           }
@@ -147,16 +130,17 @@ export function CoupleIntroduction({ lang }: CoupleIntroductionProps) {
 
       gsap.fromTo(
         items,
-        { opacity: 0, y: 16 },
+        { opacity: 0, y: 14 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.75,
-          stagger: 0.1,
+          duration: 0.65,
+          stagger: 0.08,
           ease: "power2.out",
+          force3D: true,
           scrollTrigger: {
             trigger: root,
-            start: "top 70%",
+            start: "top 72%",
             once: true,
           },
         }
@@ -181,10 +165,7 @@ export function CoupleIntroduction({ lang }: CoupleIntroductionProps) {
       className="relative overflow-hidden border-b border-[#C4A263]/45 bg-[#F3E6CD] px-4 py-20 sm:py-28"
     >
       {/* Dreamy Golden-Hour Temple & Lotus Pond Landscape Backdrop */}
-      <div
-        data-landscape-bg
-        className="pointer-events-none absolute -inset-y-12 inset-x-0 z-0"
-      >
+      <div className="pointer-events-none absolute inset-0 z-0">
         <Image
           src="/assets/temple/sacred-landscape.jpg"
           alt="Golden-hour South Indian temple and lotus pond landscape"
@@ -209,12 +190,14 @@ export function CoupleIntroduction({ lang }: CoupleIntroductionProps) {
       >
         <ScrollRoller position="top" />
 
-        {/* Parchment Sheet */}
+        {/* Parchment Sheet (original full width) */}
         <div
-          className="relative overflow-hidden border-x border-[#C4A263]/70 px-6 pt-12 pb-14 text-center shadow-[0_24px_60px_rgba(89,72,60,0.24)] sm:px-14 sm:pt-14 sm:pb-16"
+          className="relative overflow-hidden border-x border-[#C4A263]/70 px-6 pt-12 pb-14 text-center sm:px-14 sm:pt-14 sm:pb-16"
           style={{
             background:
               "linear-gradient(180deg, #E8D2AA 0%, #FFF7E7 9%, #FFFDF8 50%, #FFF6E2 91%, #E5CCA0 100%)",
+            boxShadow:
+              "inset 0 14px 18px -12px rgba(89,72,60,0.28), inset 0 -14px 18px -12px rgba(89,72,60,0.28)",
           }}
         >
           {/* Top-Left Watercolor Rose Cluster (kept cleanly inside parchment sheet) */}
@@ -244,7 +227,7 @@ export function CoupleIntroduction({ lang }: CoupleIntroductionProps) {
           {/* Auspicious Trio */}
           <div
             data-intro-reveal
-            className={`flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-[#AD4548] sm:gap-10 sm:text-sm ${
+            className={`relative z-20 flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-[#AD4548] sm:gap-10 sm:text-sm ${
               lang === "te" ? "font-telugu" : "font-heading italic"
             }`}
           >

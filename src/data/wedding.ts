@@ -24,8 +24,8 @@ export const WEDDING_EVENT_CONFIG = {
 
 export const WEDDING_DATA = {
   projectTitle: {
-    en: "Kotyada's Wedding Invitation — Sai Vikash & Pavitra",
-    te: "కోట్యాడ వారి వివాహ ఆహ్వానం — సాయి వికాష్ & పవిత్ర",
+    en: "Kotyada's Wedding Invitation — Sai Vikash & Pavitra (Sherly)",
+    te: "కోట్యాడ వారి వివాహ ఆహ్వానం — సాయి వికాష్ & పవిత్ర (షెర్లీ)",
   },
   greetings: {
     ganesha: {
@@ -33,12 +33,12 @@ export const WEDDING_DATA = {
       te: "శ్రీ గణేశాయ నమః",
     },
     auspiciousRow: {
-      en: ["Srirasthu", "Sumuhurtham", "Avighnamasthu"] as const,
-      te: ["శ్రీరస్తు", "సుముహూర్తం", "అవిఘ్నమస్తు"] as const,
+      en: ["Srirasthu", "Subhamasthu", "Avighnamasthu"] as const,
+      te: ["శ్రీరస్తు", "శుభమస్తు", "అవిఘ్నమస్తు"] as const,
     },
     closingBlessing: {
-      en: "Sumuhurtham",
-      te: "సుముహూర్తం",
+      en: "Subhamasthu",
+      te: "శుభమస్తు",
     },
   },
   controls: {
@@ -66,8 +66,8 @@ export const WEDDING_DATA = {
   },
   temple: {
     sanctuaryEyebrow: {
-      en: "Srirasthu  •  Sumuhurtham  •  Avighnamasthu",
-      te: "శ్రీరస్తు  •  సుముహూర్తం  •  అవిఘ్నమస్తు",
+      en: "Srirasthu  •  Subhamasthu  •  Avighnamasthu",
+      te: "శ్రీరస్తు  •  శుభమస్తు  •  అవిఘ్నమస్తు",
     },
     sanctuaryTitle: {
       en: "Kotyada's Wedding Invitation",
@@ -91,12 +91,8 @@ export const WEDDING_DATA = {
       en: "Rub or drag across the gold foil below to uncover the wedding Muhurtham.",
       te: "శుభ ముహూర్తాన్ని తెలుసుకోవడానికి క్రింది బంగారు కార్డుపై సున్నితంగా గీకండి.",
     },
-    auspiciousPhrase: {
-      en: "Sumuhurtham",
-      te: "సుముహూర్తం",
-    },
     revealedBadge: {
-      en: "Sumuhurtham Revealed",
+      en: "Muhurtham Revealed",
       te: "శుభ ముహూర్తం ఆవిష్కరించబడింది",
     },
     resetLabel: {
@@ -133,7 +129,7 @@ export const WEDDING_DATA = {
     withWord: { en: "with", te: "మరియు" },
     brideLabel: { en: "Bride", te: "వధువు" },
     brideHonorific: "Chi.La.Sow",
-    brideName: "Pavitra",
+    brideName: "Pavitra (Sherly)",
     brideScrollName: "Pavitra (Sherly)",
     brideParentsLead: { en: "Daughter of", te: "కుమార్తె" },
     brideParentsNames: "Sri Denzil Lazaro & Smt. Jaya Lazaro",
@@ -148,6 +144,10 @@ export const WEDDING_DATA = {
       label: { en: "Sumuhurtham", te: "సుముహూర్తం" },
       date: { en: "Saturday, 19th December 2026", te: "శనివారం, 19 డిసెంబర్ 2026" },
       time: { en: "At 3:44 AM", te: "తెల్లవారుజామున 3:44 గంటలకు" },
+      earlyHoursNote: {
+        en: "Early hours of Saturday",
+        te: "శనివారం తెల్లవారుజామున",
+      },
       nakshatram: { en: "Revathi Nakshatram", te: "రేవతి నక్షత్రం" },
       lagnam: { en: "Tula Lagnam", te: "తుల లగ్నం" },
     },

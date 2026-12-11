@@ -44,21 +44,22 @@ export function TempleEntrance({ lang }: TempleEntranceProps) {
         scrollTrigger: {
           trigger: root,
           start: "top top",
-          end: isMobile ? "+=85%" : "+=115%",
+          end: isMobile ? "+=80%" : "+=105%",
           pin: true,
-          scrub: 0.85,
+          scrub: 0.45,
           anticipatePin: 1,
+          fastScrollEnd: true,
         },
       });
 
       if (bg) {
-        tl.fromTo(bg, { scale: 1 }, { scale: 1.08, ease: "none" }, 0);
+        tl.fromTo(bg, { scale: 1 }, { scale: 1.05, ease: "none", force3D: true }, 0);
       }
       if (leftDoor) {
         tl.fromTo(
           leftDoor,
           { xPercent: 0 },
-          { xPercent: -96, ease: "power2.inOut" },
+          { xPercent: -96, ease: "power2.inOut", force3D: true },
           0.08
         );
       }
@@ -66,15 +67,15 @@ export function TempleEntrance({ lang }: TempleEntranceProps) {
         tl.fromTo(
           rightDoor,
           { xPercent: 0 },
-          { xPercent: 96, ease: "power2.inOut" },
+          { xPercent: 96, ease: "power2.inOut", force3D: true },
           0.08
         );
       }
       if (sanctuary) {
         tl.fromTo(
           sanctuary,
-          { scale: 0.94, opacity: 0.65 },
-          { scale: 1, opacity: 1, ease: "power2.out" },
+          { scale: 0.96, opacity: 0.7 },
+          { scale: 1, opacity: 1, ease: "power2.out", force3D: true },
           0.2
         );
       }
@@ -98,7 +99,7 @@ export function TempleEntrance({ lang }: TempleEntranceProps) {
       className="relative flex min-h-screen w-full flex-col justify-center overflow-hidden border-b border-[#C4A263]/45 bg-[#F3E6CD] py-14 sm:py-16"
     >
       {/* Background: Wide Dravidian Temple Entrance */}
-      <div data-temple-bg className="absolute inset-0 z-0 opacity-60 sm:opacity-70">
+      <div data-temple-bg className="will-change-transform absolute inset-0 z-0 opacity-60 sm:opacity-70">
         <Image
           src="/assets/temple/temple-entrance.jpg"
           alt="South Indian Dravidian temple entrance decorated for a wedding"
