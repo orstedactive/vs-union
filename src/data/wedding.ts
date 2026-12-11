@@ -24,8 +24,8 @@ export const WEDDING_EVENT_CONFIG = {
 
 export const WEDDING_DATA = {
   projectTitle: {
-    en: "Kotyada's Wedding Invitation — Sai Vikash & Pavitra (Sherly)",
-    te: "కోట్యాడ వారి వివాహ ఆహ్వానం — సాయి వికాష్ & పవిత్ర (షెర్లీ)",
+    en: "Kotyada's Wedding Invitation — Sai Vikash & Sherly",
+    te: "కోట్యాడ వారి వివాహ ఆహ్వానం — సాయి వికాష్ & షెర్లీ",
   },
   greetings: {
     ganesha: {
@@ -129,8 +129,8 @@ export const WEDDING_DATA = {
     withWord: { en: "with", te: "మరియు" },
     brideLabel: { en: "Bride", te: "వధువు" },
     brideHonorific: "Chi.La.Sow",
-    brideName: "Pavitra (Sherly)",
-    brideScrollName: "Pavitra (Sherly)",
+    brideName: "Sherly",
+    brideScrollName: "Sherly",
     brideParentsLead: { en: "Daughter of", te: "కుమార్తె" },
     brideParentsNames: "Sri Denzil Lazaro & Smt. Jaya Lazaro",
     brideHometown: "of Kotanarava, Visakhapatnam.",

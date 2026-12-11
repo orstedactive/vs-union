@@ -192,7 +192,7 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
           >
             <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#E4C788]/70 sm:h-14 sm:w-14">
               <span className="font-couple text-sm font-semibold tracking-wider text-[#FFF5DF] sm:text-base">
-                SV&amp;P
+                SV&amp;S
               </span>
             </div>
           </div>

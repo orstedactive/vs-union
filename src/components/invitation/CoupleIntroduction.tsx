@@ -334,7 +334,7 @@ export function CoupleIntroduction({ lang }: CoupleIntroductionProps) {
             <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#E4C788] bg-[#AD4548] shadow-[0_6px_16px_rgba(173,69,72,0.4)] sm:h-16 sm:w-16">
               <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4C788]/75 sm:h-12 sm:w-12">
                 <span className="font-couple text-xs font-semibold tracking-wider text-[#FFF5DF] sm:text-sm">
-                  SV&amp;P
+                  SV&amp;S
                 </span>
               </div>
             </div>
