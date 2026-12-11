@@ -34,7 +34,7 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
       tl.to(sealRef.current, {
         scale: 1.12,
         opacity: 0,
-        duration: 0.28,
+        duration: 0.45,
         ease: "power2.out",
         force3D: true,
       });
@@ -46,11 +46,11 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
         {
           rotateX: 175,
           opacity: 0.25,
-          duration: 0.6,
+          duration: 0.95,
           ease: "power2.inOut",
           force3D: true,
         },
-        0.12
+        0.25
       );
     }
 
@@ -60,11 +60,11 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
         {
           y: -84,
           scale: 1.02,
-          duration: 0.65,
+          duration: 1.05,
           ease: "power3.out",
           force3D: true,
         },
-        0.42
+        0.75
       );
     }
 
@@ -73,10 +73,10 @@ export function EnvelopeIntro({ lang, onOpened }: EnvelopeIntroProps) {
         overlayRef.current,
         {
           opacity: 0,
-          duration: 0.48,
+          duration: 0.75,
           ease: "power2.inOut",
         },
-        0.95
+        2.35
       );
     }
   };
